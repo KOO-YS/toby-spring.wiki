@@ -1,3 +1,7 @@
+<br>
+
+
+
 # 오브젝트와 의존관계
 
 <br>
@@ -206,7 +210,7 @@ mysql>
 ### But, 상속으로 인한 문제점 발생
 
 	1. 다중 상속을 받아야 할 경우
- 	2. 슈퍼 클래스 내부의 변경이 있을 경우 서브 클래스에 미치는 영향력
+	2. 슈퍼 클래스 내부의 변경이 있을 경우 서브 클래스에 미치는 영향력
 
 <br>
 
@@ -534,3 +538,241 @@ UserDao dao = context.getBean("userDao", UserDao.class);		// getBean()로 오브
 
 <br>
 
+<br>
+
+
+
+## 1.7 의존관계 주입(DI)
+
+<br>
+
+
+
+---
+
+🌱 Branch [`chapter01/refactor1.7`](https://github.com/KOO-YS/toby-spring/tree/chapter01/refactor1.7) 에 실습 적용
+
+---
+
+<br>
+
+IoC라는 용어가 매우 느슨하게 정의되어 있기 때문에,  스프링의 IoC 방식의 의도를 좀더 명확히 드러나는 이름인 **<u>의존관계 주입(Dependency Injection)</u>** 용어를사용하기 시작했다.
+
+
+
+#### 의존관계
+
+- **의존한다** : 의존의 대상인 B가 바뀌면 A에 영향을 미친다는 뜻
+- A가 B에 정의된 메소드를 사용하는 경우는 **'사용에 대한 의존관계'**이다
+- 의존관계에는 **<u>방향성</u>**이 있다 ( A -> B )
+
+
+
+의존의 대상이 인터페이스로 되어있다면 의존관계에 있는 두 오브젝트의 결합도를 낮출 수 있다.
+
+인터페이스를 통해 설계 시점에 **느슨한 의존관계**를 가지고 있는 경우, *<u>런타임시에 사용될 오브젝트가 어떤 클래스로 만들어지는지 알 수 없다.</u>*
+
+
+
+**의존 오브젝트 (dependent object)** : 프로그램이 시작되고나서, 오브젝트가 만들어지고 나서 런타임시에 의존관계를 맺는 대상, 실제 사용대상
+
+**의존관계 주입** : 구체적인 의존 오브젝트와 그것을 사용할 주체, 클라이언트 오브젝트를 런타임 시에 연결해주는 작업
+
+
+
+##### 의존관계 주입의 조건
+
+- 클래스 모델이나 코드에는 런타임 시 연결될 의존관계가 드러나지 않음
+  - 인터페이스에 의존해야함
+- 런타임 시점의 의존관계는 컨테이너나 팩토리 같은 제3의 존재가 결정
+  - 의존관계에 있는 둘 중 누구라도 관계를 결정할 수 없다
+- 의존 대상이 되는 오브젝트 '**레퍼런스**'를 외부에서 제공해줌으로써 만들어진다
+
+
+
+```java
+@Configuration          
+public class DaoFactory {
+
+    @Bean
+    public ConnectionMaker connectionMaker(){
+        return new DConnectionMaker();		// DconnnectionMaker의 레퍼런스가 전달
+    }
+
+    @Bean               
+    public UserDao userDao(){
+        return new UserDao(connectionMaker());		// 파라미터 전달로 의존 관계 주입
+    }
+} 		
+```
+
+
+
+#### 의존관계 검색 <small>Dependency Lookup</small>
+
+- 자신이 필요로 하는 의존 오브젝트를 능동적으로 검색
+- <del>런타임 시 의존관계를 맺을 오브젝트 결정, 오브젝트 생성</del>는 외부 컨테이너에게 맡기지만, 이를 가져올때 스스로 컨테이너에게 요청하는 방법을 사용한다 
+
+
+
+#### 의존관계 검색과 의존관계 주입의 차이점
+
+- 의존관계 검색 방식에서 검색하는 오브젝트는 자신이 스프링의 빈일 필요가 없다.
+- 의존관계 주입에서는 반드시 컨테이너가 만드는 빈 오브젝트를 사용해야 한다.
+
+
+
+> DI vs DL 차이점 좀 더 알아보기
+
+
+
+#### 메소드를 이용한 의존관계 주입
+
+여태까지 의존관계 주입을 위해 생성자를 사용해왔지만, 반드시 생성자를 사용해 주입할 필요는 없다.
+
+##### 일반 메소드를 이용해 의존 오브젝트와의 관계를 주입하는 방법
+
+1. 수정자 메소드(setter)를 이용한 주입
+
+   - 외부에서 오브젝트 내부의 애트리뷰트 값을 변경하려는 용도
+   - 핵심기능 : 파라미터로 전달된 값을 내부의 인스턴스 변수에 저장
+   - 외부로부터 제공받은 오브젝트 레퍼런스를 저장해뒀다가 내부의 메소드에서 사용하게 하는 DI 방식에 활용
+
+2. 일반 메소드를 이용한 주입
+
+   - 여러 개의 파라미터를 받을 수 있는 장점을 가짐
+   - 생성자에 많은 개수의 파라미더를 한꺼번에 받으면 실수하기 쉽기 때문에 적절한 파라미터 개수를 나눠 초기화 메서드를 생성할 수 있다
+
+   ```java
+   @Bean               // -> 수정자 메소드 DI를 사용하는 펙토리 메소드
+   public UserDao userDao(){
+       UserDao userDao = new UserDao();
+       userDao.setConnectionMaker(connectionMaker());
+       return userDao;
+   }
+   // 의존관계를 주입하는 시점과 방법이 달라졌을 뿐 결과는 동일하다
+   ```
+
+<br>
+
+<br>
+
+
+
+## 1.8 XML을 이용한 설정
+
+<br>
+
+
+
+---
+
+🌱 Branch [`chapter01/refactor1.8`](https://github.com/KOO-YS/toby-spring/tree/chapter01/refactor1.8) 에 실습 적용
+
+---
+
+<br>
+
+##### XML
+
+- 단순한 텍스트 파일에 컴파일과 같은 별도의 빌드 작업이 없는 장점
+
+- 환경이 달라져서 오브젝트의 관계가 바뀌는 경우에도 빠르게 변경사항 반영
+
+
+
+##### 클래스 설정과 XML 설정의 대응항목
+
+|                  | 자바 코드 설정 정보     | XML 설정 정보                  |
+| ---------------- | ----------------------- | ------------------------------ |
+| **빈 설정 파일** | @Configuration          | <beans>                        |
+| **빈의 이름**    | @Bean methodName()      | <bean id="methodName"          |
+| **빈의 클래스**  | return new BeanClass(); | class="abc.package.BeanClass"> |
+
+<u>빈의 이름, 클래스 두가지 정보를 <bean> 태그의 id, class 속성으로 정의한다</u>
+
+
+
+##### DaoFactory.java의 userDao() 메소드 XML로 변환
+
+```java
+@Bean
+public ConnectionMaker connectionMaker(){
+    return new DConnectionMaker();
+}
+
+@Bean               
+public UserDao userDao(){
+    UserDao userDao = new UserDao();
+    userDao.setConnectionMaker(connectionMaker());
+    return userDao;
+}
+```
+
+```xml
+<beans>
+    <bean id="connectionMaker" class="com.training.spring.dao.DConnectionMaker" />
+    <bean id="userDao" class="com.training.spring.dao.UserDao">
+        <property name="connectionMaker" ref="connectionMaker" />
+    </bean>
+</beans>
+```
+
+> **property 태그**
+>
+> - name : 프로퍼티의 이름으로 수정자 메소드(setter)에 사용
+> - ref : 수정자 메소드를 이용해 주입해줄 **빈 오브젝트** 이름
+
+
+
+##### XML 문서의 구조를 정의하는 방법
+
+1. DTD
+
+   ```xml
+   <!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN 2.0//EN"
+           "http://www.springframework.org/dtd/spring-beans-2.0.dtd">
+   ```
+
+   <beans> 태그 앞에 상단의 선언을 넣어준다
+
+2. 스키마
+
+   - DI의 기본 태그인 <beans>, <bean> 외에도 별도의 태그를 사용할 수 있다 -> 그러기 위해서는 네임스페이스가 지원되는 **스키마** 사용
+
+   ```xml
+   <beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+   ```
+
+\* *스프링의 XML 설정파일은 두 가지 방식 모두 지원. 특별한 이유가 없다면 스키마를 사용하길 권유됨*
+
+
+
+##### XML을 이용하는 애플리케이션 컨텍스트
+
+`GenericXmlApplicationContext`를 사용 + XML 파일의 클래스패스 지정
+
+```java
+ApplicationContext context = new GenericXmlApplicationContext("applicationContext.xml");
+```
+
+
+
+##### DB 커넥션 DataSource 인터페이스로 변환
+
+```java
+@Bean
+public DataSource dataSource(){
+    SimpleDriverDataSource dataSource = new SimpleDriverDataSource();
+    // DB 연결정보를 수정자 메소드를 통해 넣어준다 [오브젝트 레벨에서 DB 연결 방식]
+    dataSource.setDriverClass(com.mysql.cj.jdbc.Driver.class);
+    dataSource.setUrl("jdbc:mysql://localhost/toby?characterEncoding=UTF-8&serverTimezone=UTC");
+    dataSource.setUsername("root");
+    dataSource.setPassword("root");
+
+    return dataSource;
+}
+```
