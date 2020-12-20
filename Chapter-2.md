@@ -17,7 +17,9 @@
 
 ​	
 
-### 🌱 Branch [`chapter02/refactor`]() 사용
+### 🌱 Branch [`chapter02/refactor`](https://github.com/KOO-YS/toby-spring/tree/chapter02/refactor) 사용
+
+<small>chapter 02는 코드가 연결되는 느낌이 강하기 때문에 소분류 브랜치를 사용하지 않았습니다 ! </small>
 
 <br>
 
@@ -133,7 +135,13 @@ public static void main(String[] args) {
 
 <br>
 
+<br>
 
+
+
+## 2.3 테스팅 프레임워크 JUnit
+
+<br>
 
 #### 테스트 결과의 일관성
 
@@ -207,7 +215,13 @@ public void getUserFailure() throws SQLException, ClassNotFoundException {
 
 <br>
 
+<br>
 
+
+
+## 2.4 스프링 테스트 적용
+
+<br>
 
 애플리케이션 컨텍스트처럼 생성에 많은 시간과 자원이 소모되는 경우에는 <u>**테스트 전체가 공유하는 오브젝트**</u>를 만들기도 한다. 
 
