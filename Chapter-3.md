@@ -351,7 +351,7 @@ BUT,  인터페이스를 거치지 않고 코드에서 바로 JdbcContext 클래
 
 ---
 
-🌱 Branch [`chapter03/refactor3.4`](https://github.com/KOO-YS/toby-spring/tree/chapter03/refactor3.4)에 실습 적용
+🌱 Branch [`chapter03/refactor3.5`](https://github.com/KOO-YS/toby-spring/tree/chapter03/refactor3.5)에 실습 적용
 
 ---
 
