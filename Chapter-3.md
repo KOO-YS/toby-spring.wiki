@@ -396,3 +396,120 @@ BUT,  인터페이스를 거치지 않고 코드에서 바로 JdbcContext 클래
 
 > ##### 템플릿/콜백 방식은 전략 패턴과 DI의 장점을 익명 내부 클래스 사용 전략과 결합한 독특한 활용법
 
+<br>
+
+
+
+## 3.6 스프링의 JdbcTemplate
+
+<br>
+
+---
+
+🌱 Branch [`chapter03/refactor3.6`](https://github.com/KOO-YS/toby-spring/tree/chapter03/refactor3.6)에 실습 적용
+
+---
+
+<br>
+
+스프링에서 제공하는 템플릿/콜백 기술
+
+- 스프링에서 제공하는 JDBC 코드용 기본 템플릿 : `JdbcTemplate` 실습
+
+
+
+##### Update()
+
+`PreparedStatementCreator` 타입의 콜백을 받아서 사용하는 JdbcTemplate 템플릿 메소드
+
+```java
+public void deleteAll(){
+    // Spring에서 지원해주는 Jdbc Template 사용
+    this.jdbcTemplate.update("DELETE FROM users");
+}
+
+// 쿼리에 바인딩하는 방법
+public void add(User user){
+    // Spring에서 지원해주는 Jdbc Template 사용
+    this.jdbcTemplate.update("INSERT INTO users(id, name, password) VALUES(?,?,?)",
+                             							user.getId(), user.getName(), user.getPassword());
+}
+```
+
+
+
+##### QueryForInt()
+
+`PreparedStatementCreator` 타입과 `ResultSetExtractor` 타입 2개의 콜백을 파라미터로 받는 메소드
+
+But, 더이상 사용되지 않으므로 **queryForObject(String sql, Class<T> requiredType)** 방식으로 대체
+
+```java
+// 1 -> 일반 query 메소드를 사용했을 때
+public int getCount(){
+    return this.jdbcTemplate.query(new PreparedStatementCreator() {
+        @Override
+        public PreparedStatement createPreparedStatement(Connection con) throws SQLException {
+            return con.prepareStatement("SELECT COUNT(*) FROM users");
+        }
+    }, new ResultSetExtractor<Integer>() {
+        @Override
+        public Integer extractData(ResultSet rs) throws SQLException, DataAccessException {
+            rs.next();
+            return rs.getInt(1);
+        }
+    });
+}
+
+// 2
+public int getCount(){
+    return this.jdbcTemplate.queryForObject("SELECT COUNT(*) FROM users", Integer.TYPE);
+}
+```
+
+
+
+##### QueryForObject()
+
+`ResultSet`의 로우 <u>**하나**</u>를 호출하여 매핑할 수 있는 `RowMapper`를 사용한다
+
+```java
+public User get(String id){
+    return this.jdbcTemplate.queryForObject("SELECT * FROM users WHERE id = ?",
+                                            new Object[]{id},
+                                            new RowMapper<User>() {
+                                                @Override
+                                                public User mapRow(ResultSet rs, int rowNum) throws SQLException {
+                                                    User user = new User();
+                                                    user.setId(rs.getString("id"));
+                                                    user.setName(rs.getString("name"));
+                                                    user.setPassword(rs.getString("password"));
+                                                    return user;
+                                                }
+                                            }
+                                           );
+    }
+```
+
+
+
+#####   query()
+
+`ResultSet`의 로우 <u>**전체**</u>를 호출하여 매핑할 수 있는 `RowMapper`를 사용한다
+
+```java
+public List<User> getAll() {
+    return this.jdbcTemplate.query("SELECT * FROM users ORDER BY id",
+                                   new RowMapper<User>() {
+                                       @Override
+                                       public User mapRow(ResultSet rs, int rowNum) throws SQLException {
+                                           User user = new User();
+                                           user.setId(rs.getString("id"));
+                                           user.setName(rs.getString("name"));
+                                           user.setPassword(rs.getString("password"));
+                                           return user;
+                                       }
+                                   });
+}
+```
+
