@@ -1,9 +1,7 @@
-<br>
-<br>
-<br>
-
-# MySQL Query Manual
 > 실습과 함께 사용된 쿼리를 한 곳에 정리해보았습니다.
+
+<br>
+<br>
 <br>
 
 ## 1.1 최초 DB & User 테이블 생성
