@@ -46,7 +46,7 @@ mysql>
 ## 5.1 User 필드 추가
 ```mysql
 ALTER TABLE users
-  ADD COLUMN level tinyint NOT NULL DEFAULT 0,
+  ADD COLUMN level tinyint NOT NULL DEFAULT 1,
   ADD COLUMN login int NOT NULL DEFAULT 0,
   ADD COLUMN recommand int NOT NULL DEFAULT 0;
 ```
