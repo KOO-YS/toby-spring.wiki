@@ -6,7 +6,7 @@
 | **2주차 <br />(2020.12.14 ~ 2020.12.20)** | [1.7](https://github.com/KOO-YS/toby-spring/wiki/Chapter-1#17-%EC%9D%98%EC%A1%B4%EA%B4%80%EA%B3%84-%EC%A3%BC%EC%9E%85di) | [2.5](https://github.com/KOO-YS/toby-spring/wiki/Chapter-2#25-%ED%95%99%EC%8A%B5-%ED%85%8C%EC%8A%A4%ED%8A%B8-learning-test) |
 | **3주차<br />(2020.12.21 ~ 2020.12.27)**  | [3.1](https://github.com/KOO-YS/toby-spring/wiki/Chapter-3#31-%EB%8B%A4%EC%8B%9C-%EB%B3%B4%EB%8A%94-%EC%B4%88%EB%82%9C%EA%B0%90-dao) | [3.5](https://github.com/KOO-YS/toby-spring/wiki/Chapter-3#35-%ED%85%9C%ED%94%8C%EB%A6%BF%EA%B3%BC-%EC%BD%9C%EB%B0%B1) |
 | **4주차<br />(2020.12.28 ~ 2021.01.03)**  | [3.6](https://github.com/KOO-YS/toby-spring/wiki/Chapter-3#36-%EC%8A%A4%ED%94%84%EB%A7%81%EC%9D%98-jdbctemplate) | [4.2](https://github.com/KOO-YS/toby-spring/wiki/Chapter-4#42-%EC%98%88%EC%99%B8-%EC%A0%84%ED%99%98) |
-| **5주차<br>(2021.01.04 ~ 2021.01.10)**    | 5.1                                                          | 5.2                                                          |
+| **5주차<br>(2021.01.04 ~ 2021.01.10)**    | [5.1](https://github.com/KOO-YS/toby-spring/wiki/Chapter-5#51-%EC%82%AC%EC%9A%A9%EC%9E%90-%EB%A0%88%EB%B2%A8-%EA%B4%80%EB%A6%AC-%EA%B8%B0%EB%8A%A5-%EC%B6%94%EA%B0%80) | [5.2](https://github.com/KOO-YS/toby-spring/wiki/Chapter-5#52-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%B6%94%EC%83%81%ED%99%94) |
 
 <br><br>
 
