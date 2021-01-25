@@ -399,7 +399,7 @@ UserService userServiceTx;		// 필드 이름으로 검색
 
 `ProxyFactoryBean`이 생성하는 프록시에서 사용하는 **부가 기능**은 `MethodInterceptor` 인터페이스를 구현하여 만든다
 
-> 두 개의 차이점
+> #### *두 개의 차이점*
 >
 > - **InvocationHandler** : invoke() 메소드는 타깃 오브젝트에 대한 정보를 제공하지 않는다 -> **타깃 오브젝트에 대한 정보**를 **직접** 알고 있어야 한다
 >
@@ -408,4 +408,53 @@ UserService userServiceTx;		// 필드 이름으로 검색
 >   ▶ 그 덕분에 `MethodInterceptor`는 타깃 오브젝트에 상관없이 독립적으로 만들어질 수 있다 
 >
 >   ▶ `MethodInterceptor` 오브젝트는 타깃이 여러 프록시에서 함께 사용할 수 있고, 싱글톤 빈으로 등록 가능하다
+
+
+
+#### 어드바이스 : 타깃이 필요 없는 순수한 부가기능
+
+Advice : 타깃 오브젝트에 적용하는 부가기능을 담은 오브젝튼
+
+- `MethodInvocation`은 일종의 콜백 오브젝트로 proceed()  메소드를 실행하면 타깃 오브젝트의 메소드를 내부적으로 실행해주는 기능이 있다
+
+- `MethodInvocation` 구현 클래스 : 일종의 공유 가능한 템플릿처럼 동작
+
+  - JDK의 다이나믹 프록시를 직접 사용하는 코드와 가장 큰 차이점
+
+- `ProxyFactoryBean`은 `addAdvice()`를 이용해 여러 개의 `MethodInterceptor`를 추가, 여러 부가 기능을 제공해주는 프록시를 만들 수 있다
+- `addAdvice`로 `MethodInterceptor` 추가? ▶ `MethodInterceptor`는 `Advice` 인터페이스를 상속하고 있다
+
+- `ProxyFactoryBean`은 구현해야 할 인터페이스를 알려주지 않아도 타깃 오브젝트가 구현하고 있는 인터페이스 정보를 알아내어 구현하는 프록시를 만든다
+
+<br>
+
+
+
+#### 포인트컷 : 부가기능 적용 대상 메소드 선정 방법
+
+pointCut : 메소드 선정 알고리즘을 담은 오브젝트
+
+- `MethodInterceptor` 오브젝트는 여러 프록시가 공유해서 사용할 수 있으며, 타깃 정보를 가지고 있지 않도록 구성되어 있다. -> 그렇기 때문에 **스프링 싱글톤 빈으로 등록 가능**하다
+  - 트랜잭션 적용 대상 메소드 이름 패턴을 넣어주기 곤란. 패턴은 프록시마다 다를 수 있으며 여러 프록시가 공유하는 `MethodInterceptor`에 특정 프록시 적용 패턴을 넣을 수 없다
+- `MethodInterceptor`는 프록시가 클라이언트로부터 받는 요청을 일일이 전달받을 필요 없이, 재사용 가능한 순수 부가기능 제공 코드만 남겨둔다
+
+
+
+> #### 어드바이저 = 포인트컷(메소드 선정 알고리즘) + 어드바이스(부가기능)
+
+<br>
+
+
+
+## 6.5 스프링 AOP
+
+<br>
+
+---
+
+🌱 Branch [`chapter06/refactor6.5`](https://github.com/KOO-YS/toby-spring/tree/chapter06/refactor6.5)에 실습 적용 
+
+---
+
+<br>
 
