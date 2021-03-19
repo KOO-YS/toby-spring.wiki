@@ -12,7 +12,7 @@
 | **8주차<br/>(2021.02.01 ~ 2021.02.07)**   | [6.5](https://github.com/KOO-YS/toby-spring/wiki/Chapter-6#65-%EC%8A%A4%ED%94%84%EB%A7%81-aop) | [6.6](https://github.com/KOO-YS/toby-spring/wiki/Chapter-6#66-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EC%86%8D%EC%84%B1) |
 | **9주차<br/>(2021.02.01 ~ 2021.02.07)**   | [6.7](https://github.com/KOO-YS/toby-spring/wiki/Chapter-6#67-%EC%96%B4%EB%85%B8%ED%85%8C%EC%9D%B4%EC%85%98-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EC%86%8D%EC%84%B1%EA%B3%BC-%ED%8F%AC%EC%9D%B8%ED%8A%B8%EC%BB%B7) | [7.2](https://github.com/KOO-YS/toby-spring/wiki/Chapter-7#72-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4%EC%9D%98-%EB%B6%84%EB%A6%AC%EC%99%80-%EC%9E%90%EA%B8%B0%EC%B0%B8%EC%A1%B0-%EB%B9%88) |
 | **10주차<br/>(2021.02.08 ~ 2021.02.14)**  | [7.3](https://github.com/KOO-YS/toby-spring/wiki/Chapter-7#73-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%B6%94%EC%83%81%ED%99%94-%EC%A0%81%EC%9A%A9) | [7.5](https://github.com/KOO-YS/toby-spring/wiki/Chapter-7#75-di%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%B4-%EB%8B%A4%EC%96%91%ED%95%9C-%EA%B5%AC%ED%98%84-%EB%B0%A9%EB%B2%95-%EC%A0%81%EC%9A%A9%ED%95%98%EA%B8%B0) |
-| **11주차<br/>**                           |                                                              |                                                              |
+| **11주차<br/>**                           | [7.6](https://github.com/KOO-YS/toby-spring/wiki/Chapter-7#76-%EC%8A%A4%ED%94%84%EB%A7%81-31%EC%9D%98-di) | [7.6](https://github.com/KOO-YS/toby-spring/wiki/Chapter-7#76-%EC%8A%A4%ED%94%84%EB%A7%81-31%EC%9D%98-di) |
 
 <br><br>
 
